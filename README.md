@@ -1,26 +1,36 @@
 
 
 `uv sync` to install dependencies
+
 copy `.env.example` to `.env`, add your api key
+
 fill in `config.json` with your personal information
+
 
 and the rest:
 
 
 you just run the scripts
 
+
 `./resumake.sh <link or .txt file>` makes a resume and a cover letter for a given job posting, putting it into a folder in output and creating a `latest` symlink for the directory
+
 `./corr.sh "quote" [directory (optional)]` corrects the material that is made if the first run didn't get it right
+
 `./question "quote" <# of words> [dir (optional)]` answers questions according to what's in the config file or the resume
 
+
 the `(optional)` elements default to the latest folder (via symlink) if not used in the command
+
 
 `config.json` is where you can get an llm to scan through the projects you want included in your resume, and include work experience or places of employment
 
 `./search.sh` conducts searches with omp to look for job postings
+
 `./searcho.sh` conducts the same searches with opencode
 
 both use `agentsearch.md` as the backbone for their searches; it has the instructions for a given llm to follow
+
 
 the searches made are logged in a json file timestamped to the minute
 
