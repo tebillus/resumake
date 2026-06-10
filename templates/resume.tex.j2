@@ -1,0 +1,125 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{geometry}
+\geometry{letterpaper, left=0.5in, right=0.5in, top=0.5in, bottom=0.5in}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\ifdefined\pdfgentounicode
+  \pdfgentounicode=1
+\fi
+
+\pagestyle{empty}
+\setlength{\tabcolsep}{0in}
+
+% Section formatting
+\titleformat{\section}{\vspace{-4pt}\scshape\raggedright\large}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Custom commands
+{% raw %}
+\newcommand{\resumeItem}[1]{\item\small{#1}}
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-1pt}
+  \item
+  \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & #2 \\
+    \textit{\small #3} & \textit{\small #4} \\
+  \end{tabular*}\vspace{-5pt}
+}
+\newcommand{\resumeProjectHeading}[2]{
+  \item
+  \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & #2 \\
+  \end{tabular*}\vspace{-5pt}
+}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0pt, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=15pt, label={$\bullet$}]}
+\newcommand{\resumeItemListEnd}{\end{itemize}}
+{% endraw %}
+
+\begin{document}
+
+% Heading
+\begin{center}
+  {\LARGE \textbf{ {{- name | latex_escape -}} }}\\[2pt]
+  {\small {{ contact.location | latex_escape }} \quad | \quad {{ contact.phone | latex_escape }} \quad | \quad \href{mailto:{{ contact.email }}}{ {{- contact.email | latex_escape -}} }}
+  {% if contact.website %}
+  \\ {\small \href{https://{{- contact.website -}}}{ {{- contact.website | latex_escape -}} }}
+  {% endif %}
+  {% if contact.github %}
+  \quad {\small \href{ {{- contact.github -}} }{ {{- contact.github.split('?')[0] | latex_escape -}} }}
+  {% endif %}
+\end{center}
+
+\vspace{-8pt}
+
+% Summary
+{% if summary %}
+\section{Summary}
+{{ summary | latex_escape }}
+\vspace{-2pt}
+{% endif %}
+
+% Education
+\section{Education}
+\resumeSubHeadingListStart
+{% for edu in education %}
+  \resumeSubheading
+    { {{- edu.institution | latex_escape -}} }
+    { {{- edu.dates | latex_escape -}} }
+    { {{- edu.degree | latex_escape -}} }
+    { {{- (edu.location | default("")) | latex_escape -}} }
+{% endfor %}
+\resumeSubHeadingListEnd
+
+% Experience
+\section{Experience}
+\resumeSubHeadingListStart
+{% for job in resume_bullets %}
+  \resumeSubheading
+    { {{- (job.title | default(job.company)) | latex_escape -}} }
+    { {{- (job.dates | default("")) | latex_escape -}} }
+    { {{- (job.company | default("")) | latex_escape -}} }
+    { {{- (job.location | default("")) | latex_escape -}} }
+  \resumeItemListStart
+  {% for bullet in job.bullets %}
+    \resumeItem{ {{- bullet | latex_escape -}} }
+  {% endfor %}
+  \resumeItemListEnd
+{% endfor %}
+\resumeSubHeadingListEnd
+
+{% if projects %}
+\section{Projects}
+\resumeSubHeadingListStart
+{% for proj in projects %}
+  \resumeProjectHeading
+    { {{- proj.title | latex_escape -}} }
+    {}
+  \resumeItemListStart
+    \resumeItem{ {{- proj.description | latex_escape -}} }
+    \resumeItem{\textit{ {{- (proj.tools | default([]) + proj.knowledge | default([])) | map("latex_escape") | join(", ") -}} }}
+  \resumeItemListEnd
+{% endfor %}
+\resumeSubHeadingListEnd
+{% endif %}
+
+% Technical Skills
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0pt, label={}]
+{% for category, items in skills.items() %}
+  {% if items %}
+  \item \textbf{ {{- category.title() | latex_escape -}} :} {{ items | map("latex_escape") | join(", ") }}
+  {% endif %}
+{% endfor %}
+{% if ats_keywords %}
+  \item \textbf{Keywords:} {{ ats_keywords | map("latex_escape") | join(", ") }}
+{% endif %}
+\end{itemize}
+
+\end{document}

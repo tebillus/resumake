@@ -1,0 +1,48 @@
+{
+  "name": "YOUR_NAME",
+  "contact": {
+    "phone": "YOUR_PHONE",
+    "email": "YOUR_EMAIL",
+    "website": "YOUR_WEBSITE",
+    "location": "YOUR_LOCATION",
+    "github": "YOUR_GITHUB_URL"
+  },
+  "education": [
+    {
+      "institution": "YOUR_INSTITUTION",
+      "degree": "YOUR_DEGREE",
+      "dates": "START_YEAR - END_YEAR"
+    }
+  ],
+  "summary": "YOUR_PROFESSIONAL_SUMMARY",
+  "experience": [
+    {
+      "title": "YOUR_JOB_TITLE",
+      "company": "YOUR_COMPANY",
+      "dates": "START - END",
+      "location": "YOUR_LOCATION",
+      "bullets": [
+        "YOUR_ACHIEVEMENT_1",
+        "YOUR_ACHIEVEMENT_2",
+        "YOUR_ACHIEVEMENT_3"
+      ],
+      "tools": ["TOOL_1", "TOOL_2"],
+      "knowledge": ["SKILL_1", "SKILL_2"]
+    }
+  ],
+  "skills": {
+    "languages": ["LANGUAGE_1", "LANGUAGE_2"],
+    "tools": ["TOOL_1", "TOOL_2"],
+    "hardware": ["HARDWARE_1"],
+    "domains": ["DOMAIN_1", "DOMAIN_2"]
+  },
+  "projects": [
+    {
+      "title": "YOUR_PROJECT_TITLE",
+      "description": "YOUR_PROJECT_DESCRIPTION",
+      "tools": ["TOOL_1"],
+      "knowledge": ["SKILL_1"]
+    }
+  ],
+  "ats_keywords_bank": []
+}
